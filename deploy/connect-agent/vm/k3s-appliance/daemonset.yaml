@@ -115,6 +115,9 @@ spec:
     metadata:
       labels:
         app: connect-agent
+        # Vector / Loki / warm S3 — replaced by install.sh
+        tenant_id: "REPLACE_TENANT_UUID"
+        environment_id: "REPLACE_ENVIRONMENT_ID"
     spec:
       # No hostNetwork / privileged — ADR-001
       serviceAccountName: connect-agent
@@ -137,6 +140,11 @@ spec:
               value: "fabric.platform.example.com:8443"
             - name: FABRIC_TENANT_ID
               value: "REPLACE_TENANT_UUID"
+            # Abluva SaaS (platform) — same as deploy/agent/agent-deployment.yaml
+            - name: X_SAAS_TENANT_ID
+              value: "3407e407-792a-452d-8bb4-03c54ac34d52"
+            - name: X_SAAS_ENVIRONMENT_ID
+              value: "5620f907-0281-497d-9098-8cfed51f5be1"
             - name: FABRIC_CONTROL_PLANE_URL
               value: "https://control-plane.platform.example.com"
             # L3-AGT-02 + identity.Store (Architecture-Resolutions.md Part 9):

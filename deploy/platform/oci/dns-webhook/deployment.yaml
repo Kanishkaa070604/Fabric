@@ -29,6 +29,9 @@ spec:
     metadata:
       labels:
         app: fabric-dns-webhook
+        # Vector / Loki / warm S3 path (pod_labels)
+        tenant_id: "3407e407-792a-452d-8bb4-03c54ac34d52"
+        environment_id: "5620f907-0281-497d-9098-8cfed51f5be1"
     spec:
       # Instance principal needs IMDS (169.254.169.254); pod network often cannot
       # reach it on this OKE — hostNetwork is required for OCI_AUTH_MODE=instance_principal.

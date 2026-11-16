@@ -35,6 +35,9 @@ spec:
       labels:
         tier: data-privacy
         abluva.io/connect-consumer: "true"
+        # Vector / Loki / warm S3 — fill with tenant/env (same as X_ABLV_*)
+        tenant_id: "<TENANT_ID_PLACEHOLDER>"
+        environment_id: "<ENVIRONMENT_ID_PLACEHOLDER>"
     spec:
       serviceAccountName: data-privacy-sa
       automountServiceAccountToken: false

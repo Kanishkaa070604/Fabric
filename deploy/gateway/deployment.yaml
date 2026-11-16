@@ -26,6 +26,9 @@ spec:
     metadata:
       labels:
         app: fabric-gateway
+        # Vector / Loki / warm S3 path (pod_labels)
+        tenant_id: "3407e407-792a-452d-8bb4-03c54ac34d52"
+        environment_id: "5620f907-0281-497d-9098-8cfed51f5be1"
         # No sidecar injection — Ambient uses node ztunnel, not per-pod sidecars.
         sidecar.istio.io/inject: "false"
         # Ghostunnel terminates Agent mTLS on hostPort 8443/8444. Ambient

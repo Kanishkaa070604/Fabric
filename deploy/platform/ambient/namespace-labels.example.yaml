@@ -10,6 +10,9 @@ metadata:
   labels:
     istio.io/dataplane-mode: ambient
     ablv.mesh/waypoint: "true"
+    # Vector fallback when pod labels missing (namespace_labels)
+    tenant_id: "3407e407-792a-452d-8bb4-03c54ac34d52"
+    environment_id: "5620f907-0281-497d-9098-8cfed51f5be1"
 ---
 apiVersion: v1
 kind: Namespace
@@ -18,3 +21,5 @@ metadata:
   labels:
     istio.io/dataplane-mode: ambient
     ablv.mesh/waypoint: "false"
+    tenant_id: "3407e407-792a-452d-8bb4-03c54ac34d52"
+    environment_id: "5620f907-0281-497d-9098-8cfed51f5be1"

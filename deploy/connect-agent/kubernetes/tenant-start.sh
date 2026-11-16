@@ -158,6 +158,7 @@ ns = os.environ["TENANT_NAMESPACE"]
 image = os.environ["CONNECT_AGENT_IMAGE"]
 gw = os.environ["FABRIC_GATEWAY_ADDRESS"]
 tid = os.environ["TENANT_ID"]
+eid = os.environ.get("ENVIRONMENT_ID", "").strip() or "unknown"
 cp = os.environ["FABRIC_CONTROL_PLANE_URL"]
 noproxy = os.environ["NO_PROXY_VALUE"]
 sni = os.environ.get("FABRIC_TLS_SERVER_NAME", "").strip()
@@ -167,6 +168,7 @@ text = text.replace("TENANT_NAMESPACE", ns)
 text = text.replace("your-registry/connect-agent:REPLACE", image)
 text = text.replace("fabric.platform.example.com:8443", gw)
 text = text.replace("REPLACE_TENANT_UUID", tid)
+text = text.replace("REPLACE_ENVIRONMENT_ID", eid)
 text = text.replace("https://control-plane.platform.example.com", cp)
 # Replace both NO_PROXY / no_proxy placeholder values
 text = re.sub(

@@ -76,6 +76,9 @@ spec:
     metadata:
       labels:
         app: fabric-control-plane
+        # Vector / Loki / warm S3 path (pod_labels)
+        tenant_id: "3407e407-792a-452d-8bb4-03c54ac34d52"
+        environment_id: "5620f907-0281-497d-9098-8cfed51f5be1"
         # In Ambient mesh (ns enrolled). PeerAuthentication PERMISSIVE lets
         # opted-out fabric-gateway dial this Service with plaintext.
     spec:

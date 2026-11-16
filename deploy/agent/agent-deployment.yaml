@@ -78,6 +78,9 @@ spec:
       labels:
         tier: agent
         abluva.io/connect-consumer: "true"
+        # Vector / Loki / warm S3 — substituted by deploy-agent.sh
+        tenant_id: "<tenantId>"
+        environment_id: "<envid>"
     spec:
       serviceAccountName: agent
       containers:
