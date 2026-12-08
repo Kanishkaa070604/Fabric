@@ -323,7 +323,8 @@ Optional disclosures (`L3-DOC-01..03`): plaintext/`tls_mode`, ACL-skip residual 
 
 | UI need | Why | API | Copy / rules |
 |---|---|---|---|
-| List Agents + state badge | Health without kubectl | `GET /v1/tenants/:id/agents` | Show substrate icon (K8s / VM / ECS / Docker) per Agent row, read from `agent.substrate` field. State badge: `Connected` (green), `Degraded` (amber), `PendingApproval` (blue), `Connecting` (gray), `Retired` (strikethrough) |
+| List Agents + state badge | Health without kubectl | `GET /v1/tenants/:id/agents` | Connect Agent tab: substrate badge from `agent.substrate`. State: `Connected` (green), `Degraded` (amber), `PendingApproval` (blue), `Connecting` (gray), `Retired` (strikethrough). Each row shows last heartbeat, cert fingerprint (copy), and leaf expiry (auto-rotates — no rotate button). Dim `Retired` / `Disconnected` / expired-cert rows and sort them last. Glance tiles above the list: `connected / planned`, degraded count if any, max tunnels. |
+| Subscription details — Connect Agent summary | Same health without opening the wizard | Same GET + tenant quotas | Read-only on **Subscriptions → details**: flavor, node/host count, connected, degraded, max tunnels, agent table (state, substrate, heartbeat, leaf expiry). **Do not** show customer registration `host:port` here — that stays on the Connect Agent wizard tab. |
 | **Connect another infrastructure** | Second substrate under same tenant | Same as Day‑1 rows 2–7 (flavor → quotas → bootstrap → snippet) | Full workflow: [§1 ¶4](#4-second-substrate--full-operational-workflow-what-the-ui-actually-shows). Button on Agents page, **not** per Agent row. |
 | **Approve** | Unblock StreamOpen | `POST /v1/agents/:id/approve` | Only when `PendingApproval` (auto-approve off) |
 | **Retire** | Offboard node/task | `POST /v1/agents/:id/retire` | Confirm: tunnel force-closes (~2s Gateway security reconcile) |
